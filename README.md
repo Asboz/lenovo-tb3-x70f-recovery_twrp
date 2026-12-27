@@ -1,5 +1,5 @@
 # Lenovo TB3-X70F Unlock & Flashing Guide
-16GB!not32GB！
+16GB!not32GB！twrp rec,cm13 rec,magisk boot.
 This document records the complete procedure for the Lenovo TB3-X70F tablet: unlocking the bootloader, flashing a Magisk-patched boot image, flashing TWRP Recovery, and finishing the initial setup. All commands are sent from a computer over ADB / Fastboot, and the tablet must stay reliably connected to the computer throughout.
 
 > Disclaimer: Unlocking the bootloader wipes all data on the device and may void the official warranty. Flashing carries risk; proceed only if you understand and accept the consequences. Obtain every image file mentioned below from a trusted source; this repository provides the procedure only.
