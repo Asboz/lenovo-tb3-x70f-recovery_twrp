@@ -42,7 +42,7 @@ This document records the complete procedure for the Lenovo TB3-X70F tablet: unl
 
 3. Unplug the USB cable and long-press the **Power** button until the screen goes black; then re-enter the LK menu as in step 1 and select **recovery**. Once inside, you must **swipe the toggle** to allow modifications.
 
-4. Set the language: tap **Settings**, tap **LANGUAGE**, and choose your language on that page (Chinese is listed as **Chinese**).
+4. Set the language: tap **Settings**, tap **LANGUAGE**, and choose your language on that page (Chinese is listed as **中文**).
 
 ## Notes
 
