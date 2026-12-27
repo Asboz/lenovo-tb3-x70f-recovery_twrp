@@ -11,7 +11,7 @@ This guide covers the full procedure for the Lenovo TB3-X70F: unlocking the boot
 | File | Purpose |
 | --- | --- |
 | `boot_magiskV26.1.zip` | Magisk V26.1-patched boot image archive |
-| `twrp-3.7_9-tb3x70f_world-wide edition.zip` | TWRP 3.7.9 recovery image archive (world-wide edition) |
+| `twrp-3.7_9-tb3x70f_world-wide edition.zip` | TWRP 3.7_9 recovery image archive (world-wide edition) |
 | `README.md` | This guide |
 | `LICENSE` | MIT license for the guide text |
 
