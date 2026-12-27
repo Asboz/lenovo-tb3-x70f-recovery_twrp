@@ -1,56 +1,75 @@
-# Lenovo TB3-X70F Unlock & Flashing Guide
-16GB!not32GB!
-This document records the complete procedure for the Lenovo TB3-X70F tablet: unlocking the bootloader, flashing a Magisk-patched boot image, flashing TWRP Recovery, and finishing the initial setup. All commands are sent from a computer over ADB / Fastboot, and the tablet must stay reliably connected to the computer throughout.
+# Lenovo TB3-X70F: Bootloader Unlock & Flashing Guide
 
-> Disclaimer: Unlocking the bootloader wipes all data on the device and may void the official warranty. Flashing carries risk; proceed only if you understand and accept the consequences. Obtain every image file mentioned below from a trusted source; this repository provides the procedure only.
+> Applies to the 16 GB model only — not the 32 GB variant.
+
+This guide covers the full procedure for the Lenovo TB3-X70F: unlocking the bootloader, flashing a Magisk-patched boot image, installing TWRP recovery, and setting it up on first launch. All commands are run from a computer over ADB/Fastboot, so keep the tablet connected reliably until the process is finished.
+
+> Disclaimer: Unlocking the bootloader performs a factory reset and may void your warranty. Flashing third-party images can brick the device. Proceed only if you understand and accept the risks. Verify any image before use; the files in this repository are provided as-is, without warranty of any kind.
+
+## Repository contents
+
+| File | Purpose |
+| --- | --- |
+| `boot_magiskV26.1.zip` | Magisk V26.1-patched boot image archive |
+| `twrp-3.7_9-tb3x70f_world-wide edition.zip` | TWRP 3.7.9 recovery image archive (world-wide edition) |
+| `README.md` | This guide |
+| `LICENSE` | MIT license for the guide text |
+
+Unpack the archives and use the real filenames in the commands below; `<magisk boot name>` and `<twrp name>` are placeholders. Third-party images remain under their original licenses.
 
 ## Prerequisites
 
-- ADB and Fastboot platform tools installed on the computer, with `adb` and `fastboot` callable from a terminal.
-- A Magisk-patched boot image (referred to below as `<magisk boot name>`) and a TWRP recovery image matching your model (referred to below as `<twrp name>`).
-- A data-capable USB cable (not a charge-only cable), and the tablet charged above 50%.
-- A backup of important data taken in advance: unlocking triggers a factory reset, and data cannot be kept.
+- A computer with ADB and Fastboot platform tools installed and available on `PATH` (`adb` and `fastboot` must run from a terminal).
+- The Magisk-patched boot image and a TWRP recovery image built for this exact model.
+- A data-capable USB cable (not a charge-only cable).
+- The tablet charged to at least 50%.
+- A full backup of anything important: unlocking wipes all data, and it cannot be preserved.
 
-## 1. Unlocking the Bootloader
+## 1. Unlock the bootloader
 
-1. Enter Fastboot mode; choose one of the two methods:
+1. Enter Fastboot mode using either method:
+   - With the tablet booted normally, run `adb reboot bootloader`.
+   - Or power the tablet off, hold Volume Up, and after about three seconds plug in the USB cable while still holding the button. Release Volume Up once the LK (Little Kernel) menu appears.
 
-   - With the tablet booted normally, send `adb reboot bootloader` from the terminal;
-   - Or power it off first, hold Volume Up without releasing, insert the USB cable on the third second, and release Volume Up once the LK menu appears on screen.
+2. In the LK menu, Volume Up moves the selection (`<=`) and Volume Down confirms. Move the `<=` arrow to Fastboot, then press Volume Down.
 
-2. In the LK menu, navigate with the buttons: Volume Up moves the selection, Volume Down confirms. Press Volume Up until the `<=` arrow points to Fastboot, then press Volume Down to confirm.
+3. From the computer, run:
 
-3. Send the unlock command from the terminal:
+   ```
+   fastboot oem unlock
+   ```
 
-   `fastboot oem unlock`
+   Then briefly press Volume Up on the tablet to confirm.
 
-   Then briefly press Volume Up on the tablet.
+4. When the screen reports a successful unlock, hold Power to restart. Let the tablet finish unlocking and perform the factory reset on its own — do not interrupt it.
 
-4. Once the screen reports a successful unlock, long-press the Power button to restart, and wait for the device to finish unlocking and perform the factory reset on its own.
+## 2. Flash the patched boot image and TWRP recovery
 
-## 2. Flashing TWRP Recovery
+> Before you start: confirm the factory reset has completed and the tablet can enter Fastboot mode again.
 
-> Precondition: confirm the device has completed the factory reset and can enter Fastboot mode again.
+1. Return to Fastboot mode, `cd` into the directory containing the Magisk-patched boot image, and run:
 
-1. Return to Fastboot mode, `cd` into the directory holding the Magisk boot image in the terminal, and send:
+   ```
+   fastboot flash boot <magisk boot name>
+   ```
 
-   `fastboot flash boot <magisk boot name>`
+2. `cd` into the directory containing the TWRP image and run:
 
-2. Then `cd` into the TWRP image directory and send:
+   ```
+   fastboot flash recovery <twrp name>
+   ```
 
-   `fastboot flash recovery <twrp name>`
+3. Unplug the USB cable and hold Power until the screen goes black. Re-enter the LK menu as in step 1, choose recovery, and boot into TWRP. On first launch, swipe Swipe to Allow Modifications when prompted.
 
-3. Unplug the USB cable and long-press the Power button until the screen goes black; then re-enter the LK menu as in step 1 and select recovery. Once inside, you must swipe the toggle to allow modifications.
-
-4. Set the language: tap Settings, tap LANGUAGE, and choose your language on that page .
+4. Set the language: Settings → LANGUAGE → select your language.
 
 ## Notes
 
-- Do not reverse the button actions or the command order of any step; the unlock command must be sent while in Fastboot mode.
-- When flashing boot and recovery, make sure the image filenames in the brackets are the actual files you downloaded; do not copy the placeholder text literally.
-- If Recovery asks whether to allow system modifications, you must swipe to confirm, otherwise writing will fail.
-- The first boot after flashing takes longer than usual; wait patiently and do not cut power midway.
+- Follow the order exactly: `fastboot oem unlock` must be sent while the tablet is in Fastboot mode, and the button combinations above must not be reversed.
+- Replace `<magisk boot name>` and `<twrp name>` with the real filenames of the images you unpacked — do not paste the placeholders literally.
+- If TWRP asks to allow system modifications, swipe to confirm; otherwise later writes will fail.
+- The first boot after flashing takes longer than usual. Wait it out and do not cut power midway.
 
 ## License
 
-The contents of this repository (guide text and scripts) are released under the MIT License; the third-party images and underlying code involved remain under their original licenses.
+The guide text and scripts in this repository are released under the MIT License (see LICENSE). Third-party images and their underlying code remain under their original licenses.
