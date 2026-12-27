@@ -16,17 +16,17 @@ This document records the complete procedure for the Lenovo TB3-X70F tablet: unl
 1. Enter Fastboot mode; choose one of the two methods:
 
    - With the tablet booted normally, send `adb reboot bootloader` from the terminal;
-   - Or power it off first, hold **Volume Up** without releasing, insert the USB cable on the third second, and release Volume Up once the LK menu appears on screen.
+   - Or power it off first, hold Volume Up without releasing, insert the USB cable on the third second, and release Volume Up once the LK menu appears on screen.
 
-2. In the LK menu, navigate with the buttons: **Volume Up** moves the selection, **Volume Down** confirms. Press Volume Up until the `<=` arrow points to **Fastboot**, then press Volume Down to confirm.
+2. In the LK menu, navigate with the buttons: Volume Up moves the selection, Volume Down confirms. Press Volume Up until the `<=` arrow points to Fastboot, then press Volume Down to confirm.
 
 3. Send the unlock command from the terminal:
 
    `fastboot oem unlock`
 
-   Then briefly press **Volume Up** on the tablet.
+   Then briefly press Volume Up on the tablet.
 
-4. Once the screen reports a successful unlock, long-press the **Power** button to restart, and wait for the device to finish unlocking and perform the factory reset on its own.
+4. Once the screen reports a successful unlock, long-press the Power button to restart, and wait for the device to finish unlocking and perform the factory reset on its own.
 
 ## 2. Flashing TWRP Recovery
 
@@ -40,9 +40,9 @@ This document records the complete procedure for the Lenovo TB3-X70F tablet: unl
 
    `fastboot flash recovery <twrp name>`
 
-3. Unplug the USB cable and long-press the **Power** button until the screen goes black; then re-enter the LK menu as in step 1 and select **recovery**. Once inside, you must **swipe the toggle** to allow modifications.
+3. Unplug the USB cable and long-press the Power button until the screen goes black; then re-enter the LK menu as in step 1 and select recovery. Once inside, you must swipe the toggle to allow modifications.
 
-4. Set the language: tap **Settings**, tap **LANGUAGE**, and choose your language on that page (中文 is listed as **Chinese**).
+4. Set the language: tap Settings, tap LANGUAGE, and choose your language on that page .
 
 ## Notes
 
